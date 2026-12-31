@@ -6,7 +6,7 @@ Chaque outil est une page autonome, sans installation, sans compte et sans envoi
 
 | Outil | Dossier |
 |---|---|
-| Vignettes de rapports techniques | `vignettes/` |
+| Vignettes de rapports techniques | `rapports-techniques-vignettes/` |
 
 ## Ajouter un outil
 
