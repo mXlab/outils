@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outils du mXlab</title>
+<meta name="description" content="Petites applications web pour la vie du mXlab.">
+<link rel="icon" href="img/favicon.png">
+<style>
+@font-face{font-family:Arimo;font-weight:400;src:url(polices/arimo-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Arimo;font-weight:700;src:url(polices/arimo-700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#353535;color:#ccc;font:400 18px/1.5 Arimo,Arial,sans-serif}
+.page{max-width:1080px;margin:0 auto;padding:48px 24px 64px}
+a{color:#0fefce}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid #0fefce;outline-offset:4px;border-radius:4px}
+.logo img{display:block;width:100px;height:auto}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.1;color:#fff;margin:56px 0 12px}
+.intro{font-size:21px;max-width:34em;margin:0 0 56px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:40px}
+.outil{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center}
+.outil img{display:block;width:100%;height:auto;border-radius:10px}
+h2{font-size:30px;line-height:1.2;margin:0 0 10px}
+h2 a{color:#fff;text-decoration:none}
+h2 a:hover{color:#0fefce}
+.outil p{margin:0 0 14px}
+.ouvrir{font-weight:700}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid #5a5a5a;font-size:16px}
+footer p{margin:0 0 8px}
+@media(max-width:700px){.page{padding-top:32px}h1{margin-top:36px}.intro{margin-bottom:40px}.outil{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="logo" href="https://mxlab.uqam.ca/"><img src="img/logo-mxlab.png" width="300" height="274" alt="Site du mXlab"></a>
+    <h1>Outils</h1>
+    <p class="intro">De petites applications web pour la vie du mXlab. Elles s’ouvrent dans le navigateur, sans installation ni compte, et rien de ce que tu y écris n’est envoyé ailleurs.</p>
+  </header>
+  <main>
+    <ul>
+      <!-- Pour ajouter un outil : créer son dossier, puis copier ce bloc -->
+      <li class="outil">
+        <a href="vignettes/" tabindex="-1" aria-hidden="true"><img src="img/vignettes.jpg" width="900" height="600" alt=""></a>
+        <div>
+          <h2><a href="vignettes/">Vignettes de rapports techniques</a></h2>
+          <p>Crée l’image qui accompagne un rapport technique sur le site web, à partir de son numéro et du nom des auteur·ices.</p>
+          <a class="ouvrir" href="vignettes/">Ouvrir l’outil</a>
+        </div>
+      </li>
+    </ul>
+  </main>
+  <footer>
+    <p>Une idée d’outil ou un problème ? <a href="https://github.com/mXlab/outils/issues">Écris-nous sur GitHub</a>.</p>
+  </footer>
+</div>
+</body>
+</html>
