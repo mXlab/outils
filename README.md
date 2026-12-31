@@ -1,6 +1,6 @@
 # Outils du mXlab
 
-De petites applications web pour la vie du mXlab : https://mxlab.github.io/outils/
+De petites applications web pour la communauté du mXlab : https://mxlab.github.io/outils/
 
 Chaque outil est une page autonome, sans installation, sans compte et sans envoi de données.
 
