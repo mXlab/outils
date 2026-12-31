@@ -51,7 +51,7 @@ h2{font-size:17px;font-weight:700;margin:28px 0 0}
     <legend>Code du rapport</legend>
     <div class="code">
       <span>MX-</span>
-      <label>Année<input type="text" id="an" inputmode="numeric" maxlength="4" placeholder="26"></label>
+      <label>Année<input type="text" id="an" inputmode="numeric" maxlength="4"></label>
       <span>-</span>
       <label>Numéro<input type="text" id="no" inputmode="numeric" maxlength="2" placeholder="01"></label>
     </div>
@@ -211,6 +211,8 @@ const valeurs=()=>{
   const aa=annee(),nn=numero();
   return{ok:!!(aa&&nn),aa,nn,code:`MX-${aa||"··"}-${nn||"··"}`,noms:$("aut").value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean)};
 };
+const EN_COURS=String(new Date().getFullYear()).slice(-2);          // année en cours, proposée à l'ouverture et modifiable
+$("an").value=$("an").defaultValue=$("an").placeholder=EN_COURS;
 const quitte=new Set();                                            // champs déjà quittés : pas d'erreur avant
 function maj(){
   const v=valeurs(),a=$("numaide"),n=$("autaide");
@@ -218,7 +220,7 @@ function maj(){
   const errAn=faux("an"),errNo=faux("no");
   $("an").setAttribute("aria-invalid",!!errAn);$("no").setAttribute("aria-invalid",!!errNo);
   a.className=errAn||errNo?"aide err":"aide";
-  a.textContent=errAn?"L’année s’écrit avec deux chiffres, par exemple 26.":errNo?"Le numéro va de 01 à 99.":
+  a.textContent=errAn?`L’année s’écrit avec deux chiffres, par exemple ${EN_COURS}.`:errNo?"Le numéro va de 01 à 99.":
     v.ok?`${v.code} : rapport n° ${+v.nn} de 20${v.aa}. La même vignette sert en français et en anglais.`:"Le numéro est le rang du rapport dans l’année, pas le mois.";
   reglages();
   $("dl").disabled=!v.ok||!v.noms.length;
@@ -227,7 +229,7 @@ function maj(){
   n.className=trop?"aide err":"aide";
   n.textContent=trop?"Un nom est très long : le texte devient trop petit pour le web. Raccourcis-le ici.":`Un nom par ligne, dans l’ordre du rapport. À partir de ${MAX_NOMS+1} noms, seul le premier est affiché, suivi de « et al. ».`+(abrege&&abrege.length?` Prénom abrégé faute de place : ${abrege.join(", ")}.`:"")+(repli?" Plusieurs noms sont trop longs : seul le premier est affiché.":"");
   $("out").setAttribute("aria-label",v.ok?`Aperçu de la vignette ${v.code}`:"Aperçu de la vignette");
-  if($("dl").disabled)$("format").textContent=!v.ok&&!v.noms.length?"Entre le code et les noms pour télécharger la vignette.":!v.ok?"Il manque le code du rapport.":"Il manque les noms des auteur·ices.";
+  if($("dl").disabled)$("format").textContent=!v.ok&&!v.noms.length?`Entre ${v.aa?"le numéro":"le code"} et les noms pour télécharger la vignette.`:!v.ok?`Il manque ${v.aa?"le numéro":v.nn?"l’année":"le code"} du rapport.`:"Il manque les noms des auteur·ices.";
 }
 // Réglages d'export ; ceux du site par défaut
 const TAILLES={768:[768,512],1300:[1300,867],2600:[2600,1734]};
